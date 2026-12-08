@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -19,3 +19,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Scene actions: manual dose, advance the ReefMat fleece, restart the ReefATO+ after an empty reservoir, ReefLED back to its program.
 - Dashboard widgets: the reef aquarium at a glance and the ReefDose heads, with a manual dose button.
 - English, French, German and Spanish everywhere: settings, devices, widgets, scenes and documentation.
+
+[0.1.0]: https://github.com/William-De71/gladys-red-sea-reefbeat/releases/tag/v0.1.0
