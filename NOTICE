@@ -1,0 +1,19 @@
+Gladys Red Sea ReefBeat integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the Red Sea ReefBeat aquarium devices of the user's own network.
+Red Sea, ReefBeat, ReefATO, ReefDose, ReefLED, ReefMat, ReefRun and ReefWave
+are trademarks of Red Sea; this integration is not affiliated with nor
+endorsed by Red Sea.
+
+Protocol knowledge
+------------------
+The pages of the local web server of the ReefBeat devices (/device-info,
+/dashboard, /mode, /configuration, /head/<n>/settings, /device-settings,
+/maintenance, /off, /resume, /advance, /head/<n>/manual) and their payloads
+were learned from the open source Home Assistant integration
+Elwinmage/ha-reefbeat-component (MIT) and the answers of real devices it
+publishes as test fixtures. Only facts about the protocol were taken; no code
+and no captured data were copied: the test devices hold invented values.

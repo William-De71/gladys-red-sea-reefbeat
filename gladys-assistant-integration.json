@@ -1,0 +1,1004 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Red Sea ReefBeat",
+  "description": {
+    "en": "Red Sea ReefBeat aquarium devices on your network: ATO, doser, LED, ReefMat, ReefRun.",
+    "fr": "Appareils d’aquarium Red Sea ReefBeat en local : osmolateur, doseuse, LED, ReefMat, ReefRun.",
+    "de": "Red Sea ReefBeat Aquariengeräte lokal: Nachfüllung, Dosierer, LED, ReefMat, ReefRun.",
+    "es": "Equipos de acuario Red Sea ReefBeat en local: ATO, dosificadora, LED, ReefMat, ReefRun."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-red-sea-reefbeat:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["appliances", "environment"],
+  "keywords": [
+    "Red Sea",
+    "ReefBeat",
+    "ReefATO",
+    "ReefDose",
+    "ReefLED",
+    "ReefMat",
+    "ReefRun",
+    "ReefWave",
+    "aquarium",
+    "récifal"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-red-sea-reefbeat/main/cover.jpg",
+  "transports": ["local"],
+  "network_discovery": [
+    {
+      "type": "ssdp",
+      "st": "ssdp:all"
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Red Sea ReefBeat",
+        "fr": "Red Sea ReefBeat",
+        "de": "Red Sea ReefBeat",
+        "es": "Red Sea ReefBeat"
+      },
+      "description": {
+        "en": "Gladys reads your ReefBeat devices on your local network, as the ReefBeat app does at home: ReefATO+, ReefDose, ReefLED, ReefMat, ReefRun and ReefWave. Nothing goes through the Red Sea cloud. Run a scan in Discovery to find them; give them fixed IP addresses in your router.",
+        "fr": "Gladys lit vos appareils ReefBeat sur votre réseau local, comme l’appli ReefBeat à la maison : ReefATO+, ReefDose, ReefLED, ReefMat, ReefRun et ReefWave. Rien ne passe par le cloud Red Sea. Lancez une recherche dans Découverte pour les trouver ; donnez-leur des adresses IP fixes dans votre box.",
+        "de": "Gladys liest deine ReefBeat-Geräte im lokalen Netzwerk, wie die ReefBeat-App zu Hause: ReefATO+, ReefDose, ReefLED, ReefMat, ReefRun und ReefWave. Nichts läuft über die Red-Sea-Cloud. Starte unter Erkennung eine Suche, um sie zu finden; gib ihnen in deinem Router feste IP-Adressen.",
+        "es": "Gladys lee sus equipos ReefBeat en su red local, como la app ReefBeat en casa: ReefATO+, ReefDose, ReefLED, ReefMat, ReefRun y ReefWave. Nada pasa por la nube de Red Sea. Lance una búsqueda en Descubrimiento para encontrarlos; asígneles direcciones IP fijas en su router."
+      },
+      "links": [
+        {
+          "url": "https://www.redseafish.com/",
+          "label": {
+            "en": "Red Sea",
+            "fr": "Red Sea",
+            "de": "Red Sea",
+            "es": "Red Sea"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-red-sea-reefbeat/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "addresses",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "IP addresses (optional)",
+        "fr": "Adresses IP (facultatif)",
+        "de": "IP-Adressen (optional)",
+        "es": "Direcciones IP (opcional)"
+      },
+      "description": {
+        "en": "Only if the scan does not find a device (another subnet, a network that filters discovery): its IP address, several separated by commas.",
+        "fr": "Seulement si la recherche ne trouve pas un appareil (autre sous-réseau, réseau qui filtre la découverte) : son adresse IP, plusieurs séparées par des virgules.",
+        "de": "Nur wenn die Suche ein Gerät nicht findet (anderes Subnetz, ein Netzwerk, das die Erkennung filtert): seine IP-Adresse, mehrere durch Kommas getrennt.",
+        "es": "Solo si la búsqueda no encuentra un equipo (otra subred, una red que filtra el descubrimiento): su dirección IP, varias separadas por comas."
+      },
+      "placeholder": {
+        "en": "192.168.1.40, 192.168.1.41",
+        "fr": "192.168.1.40, 192.168.1.41",
+        "de": "192.168.1.40, 192.168.1.41",
+        "es": "192.168.1.40, 192.168.1.41"
+      }
+    },
+    {
+      "key": "control_section",
+      "type": "section",
+      "label": {
+        "en": "Commands",
+        "fr": "Commandes",
+        "de": "Befehle",
+        "es": "Órdenes"
+      },
+      "description": {
+        "en": "An aquarium keeps living things alive: Gladys only reads your devices until you allow commands. Then maintenance, on/off, automatic filling and advance, manual doses and the LED program can be driven from devices, scenes and widgets.",
+        "fr": "Un aquarium maintient des êtres vivants en vie : Gladys se contente de lire vos appareils tant que vous n’autorisez pas les commandes. Ensuite, maintenance, marche/arrêt, remplissage et avance automatiques, doses manuelles et programme des LED se pilotent depuis les appareils, les scènes et les widgets.",
+        "de": "Ein Aquarium hält Lebewesen am Leben: Gladys liest deine Geräte nur, bis du Befehle erlaubst. Dann lassen sich Wartung, Ein/Aus, automatisches Nachfüllen und Vorschub, manuelle Dosen und das LED-Programm über Geräte, Szenen und Widgets steuern.",
+        "es": "Un acuario mantiene seres vivos: Gladys solo lee sus equipos mientras no permita las órdenes. Después, mantenimiento, encendido/apagado, rellenado y avance automáticos, dosis manuales y el programa de las LED se controlan desde los dispositivos, las escenas y los widgets."
+      }
+    },
+    {
+      "key": "allow_control",
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Allow commands",
+        "fr": "Autoriser les commandes",
+        "de": "Befehle erlauben",
+        "es": "Permitir órdenes"
+      },
+      "description": {
+        "en": "Let Gladys change the ReefBeat devices.",
+        "fr": "Laisser Gladys modifier les appareils ReefBeat.",
+        "de": "Gladys darf die ReefBeat-Geräte ändern.",
+        "es": "Permitir que Gladys cambie los equipos ReefBeat."
+      }
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "number",
+      "default": 30,
+      "min": 15,
+      "max": 300,
+      "label": {
+        "en": "Reading interval (seconds)",
+        "fr": "Intervalle de lecture (secondes)",
+        "de": "Leseintervall (Sekunden)",
+        "es": "Intervalo de lectura (segundos)"
+      },
+      "description": {
+        "en": "How often Gladys reads the devices: 15 to 300 seconds.",
+        "fr": "La fréquence de lecture des appareils : 15 à 300 secondes.",
+        "de": "Wie oft Gladys die Geräte liest: 15 bis 300 Sekunden.",
+        "es": "Cada cuánto lee Gladys los equipos: de 15 a 300 segundos."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and modes. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et modes. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und Modi. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y modos. Automático: el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Looks for the ReefBeat devices, reads them and shows what Gladys can do.",
+        "fr": "Cherche les appareils ReefBeat, les lit et montre ce que Gladys peut faire.",
+        "de": "Sucht die ReefBeat-Geräte, liest sie und zeigt, was Gladys tun kann.",
+        "es": "Busca los equipos ReefBeat, los lee y muestra lo que Gladys puede hacer."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "aquarium",
+      "icon": "droplet",
+      "label": {
+        "en": "Reef aquarium",
+        "fr": "Aquarium récifal",
+        "de": "Riffaquarium",
+        "es": "Acuario de arrecife"
+      },
+      "description": {
+        "en": "ATO reservoir, the supplement that runs out first, the ReefMat roll and the mode of each device.",
+        "fr": "Réservoir d’osmolation, supplément le plus bas, rouleau ReefMat et mode de chaque appareil.",
+        "de": "Nachfüllbehälter, der Zusatz, der zuerst ausgeht, die ReefMat-Rolle und der Modus jedes Geräts.",
+        "es": "Depósito del ATO, el suplemento que se acaba primero, el rollo ReefMat y el modo de cada equipo."
+      }
+    },
+    {
+      "key": "doser",
+      "icon": "activity",
+      "label": {
+        "en": "ReefDose",
+        "fr": "ReefDose",
+        "de": "ReefDose",
+        "es": "ReefDose"
+      },
+      "description": {
+        "en": "The heads of a doser: supplement, daily dose, days left, and a manual dose button.",
+        "fr": "Têtes d’une doseuse : supplément, dose quotidienne, jours restants, bouton de dose manuelle.",
+        "de": "Die Köpfe einer Dosierpumpe: Zusatz, Tagesdosis, Resttage und eine Taste für eine manuelle Dosis.",
+        "es": "Cabezales de una dosificadora: suplemento, dosis diaria, días restantes y dosis manual."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Doser",
+            "fr": "Pompe doseuse",
+            "de": "Dosierpumpe",
+            "es": "Dosificadora"
+          },
+          "description": {
+            "en": "A ReefDose created in Gladys; the first one when empty.",
+            "fr": "Une ReefDose créée dans Gladys ; la première si vide.",
+            "de": "Eine in Gladys angelegte ReefDose; die erste, wenn leer.",
+            "es": "Una ReefDose creada en Gladys; la primera si está vacío."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "mode_changed",
+      "label": {
+        "en": "ReefBeat: mode changed",
+        "fr": "ReefBeat : mode changé",
+        "de": "ReefBeat: Modus geändert",
+        "es": "ReefBeat: modo cambiado"
+      },
+      "description": {
+        "en": "A device changes mode: maintenance, feeding, emergency, ATO reservoir empty, end of the ReefMat roll, back to automatic… Not for a change Gladys made.",
+        "fr": "Un appareil change de mode : maintenance, nourrissage, urgence, réservoir de l’osmolateur vide, fin du rouleau ReefMat, retour en automatique… Pas pour un changement fait par Gladys.",
+        "de": "Ein Gerät wechselt den Modus: Wartung, Fütterung, Notfall, Nachfüllbehälter leer, Ende der ReefMat-Rolle, zurück auf Automatisch… Nicht für eine Änderung durch Gladys.",
+        "es": "Un equipo cambia de modo: mantenimiento, alimentación, emergencia, depósito del ATO vacío, fin del rollo ReefMat, vuelta a automático… No para un cambio hecho por Gladys."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any ReefBeat device.",
+            "fr": "Laissez vide pour tout appareil ReefBeat.",
+            "de": "Leer lassen für jedes ReefBeat-Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo ReefBeat."
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
+          "description": {
+            "en": "Leave empty for any mode.",
+            "fr": "Laissez vide pour tout mode.",
+            "de": "Leer lassen für jeden Modus.",
+            "es": "Déjelo vacío para cualquier modo."
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "de": "Automatisch",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "maintenance",
+              "label": {
+                "en": "Maintenance",
+                "fr": "Maintenance",
+                "de": "Wartung",
+                "es": "Mantenimiento"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêté",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "feeding",
+              "label": {
+                "en": "Feeding",
+                "fr": "Nourrissage",
+                "de": "Fütterung",
+                "es": "Alimentación"
+              }
+            },
+            {
+              "value": "emergency",
+              "label": {
+                "en": "Emergency",
+                "fr": "Urgence",
+                "de": "Notfall",
+                "es": "Emergencia"
+              }
+            },
+            {
+              "value": "manual",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "timer",
+              "label": {
+                "en": "Timer",
+                "fr": "Minuterie",
+                "de": "Timer",
+                "es": "Temporizador"
+              }
+            },
+            {
+              "value": "setup",
+              "label": {
+                "en": "Setup",
+                "fr": "Configuration",
+                "de": "Einrichtung",
+                "es": "Configuración"
+              }
+            },
+            {
+              "value": "empty",
+              "label": {
+                "en": "Reservoir empty",
+                "fr": "Réservoir vide",
+                "de": "Behälter leer",
+                "es": "Depósito vacío"
+              }
+            },
+            {
+              "value": "end_of_roll",
+              "label": {
+                "en": "End of roll",
+                "fr": "Fin de rouleau",
+                "de": "Rollenende",
+                "es": "Fin del rollo"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        },
+        {
+          "key": "mode_label",
+          "type": "string",
+          "label": {
+            "en": "New mode, in words",
+            "fr": "Nouveau mode, en clair",
+            "de": "Neuer Modus, im Klartext",
+            "es": "Nuevo modo, en palabras"
+          }
+        }
+      ]
+    },
+    {
+      "key": "leak_changed",
+      "label": {
+        "en": "ReefATO+: leak probe",
+        "fr": "ReefATO+ : sonde de fuite",
+        "de": "ReefATO+: Lecksensor",
+        "es": "ReefATO+: sonda de fuga"
+      },
+      "description": {
+        "en": "The leak probe of a ReefATO+ gets wet, or dry again.",
+        "fr": "La sonde de fuite d’un ReefATO+ devient mouillée, ou sèche à nouveau.",
+        "de": "Der Lecksensor eines ReefATO+ wird nass oder wieder trocken.",
+        "es": "La sonda de fuga de un ReefATO+ se moja, o vuelve a secarse."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any ReefBeat device.",
+            "fr": "Laissez vide pour tout appareil ReefBeat.",
+            "de": "Leer lassen für jedes ReefBeat-Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo ReefBeat."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "detected",
+              "label": {
+                "en": "Leak detected",
+                "fr": "Fuite détectée",
+                "de": "Leck erkannt",
+                "es": "Fuga detectada"
+              }
+            },
+            {
+              "value": "cleared",
+              "label": {
+                "en": "Dry again",
+                "fr": "Sèche à nouveau",
+                "de": "Wieder trocken",
+                "es": "Seca de nuevo"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "supplement_low",
+      "label": {
+        "en": "ReefDose: supplement running low",
+        "fr": "ReefDose : supplément bientôt épuisé",
+        "de": "ReefDose: Zusatz geht zur Neige",
+        "es": "ReefDose: suplemento casi agotado"
+      },
+      "description": {
+        "en": "A head has as few days of supplement left as the stock alert of the doser (2 days by default). Once, until the container is refilled.",
+        "fr": "Il reste à une tête aussi peu de jours de supplément que l’alerte de stock de la doseuse (2 jours par défaut). Une fois, jusqu’au remplissage du récipient.",
+        "de": "Ein Kopf hat nur noch so viele Tage Zusatz wie die Vorratswarnung der Dosierpumpe (standardmäßig 2 Tage). Einmal, bis der Behälter nachgefüllt ist.",
+        "es": "A un cabezal le quedan tan pocos días de suplemento como la alerta de stock de la dosificadora (2 días por defecto). Una vez, hasta rellenar el recipiente."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any ReefBeat device.",
+            "fr": "Laissez vide pour tout appareil ReefBeat.",
+            "de": "Leer lassen für jedes ReefBeat-Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo ReefBeat."
+          }
+        },
+        {
+          "key": "head",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Head",
+            "fr": "Tête",
+            "de": "Kopf",
+            "es": "Cabezal"
+          },
+          "description": {
+            "en": "Leave empty for any head.",
+            "fr": "Laissez vide pour toute tête.",
+            "de": "Leer lassen für jeden Kopf.",
+            "es": "Déjelo vacío para cualquier cabezal."
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "Head 1",
+                "fr": "Tête 1",
+                "de": "Kopf 1",
+                "es": "Cabezal 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Head 2",
+                "fr": "Tête 2",
+                "de": "Kopf 2",
+                "es": "Cabezal 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Head 3",
+                "fr": "Tête 3",
+                "de": "Kopf 3",
+                "es": "Cabezal 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Head 4",
+                "fr": "Tête 4",
+                "de": "Kopf 4",
+                "es": "Cabezal 4"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "head",
+          "type": "string",
+          "label": {
+            "en": "Head",
+            "fr": "Tête",
+            "de": "Kopf",
+            "es": "Cabezal"
+          }
+        },
+        {
+          "key": "supplement",
+          "type": "string",
+          "label": {
+            "en": "Supplement",
+            "fr": "Supplément",
+            "de": "Zusatz",
+            "es": "Suplemento"
+          }
+        },
+        {
+          "key": "remaining_days",
+          "type": "number",
+          "label": {
+            "en": "Days left",
+            "fr": "Jours restants",
+            "de": "Resttage",
+            "es": "Días restantes"
+          }
+        },
+        {
+          "key": "container_ml",
+          "type": "number",
+          "label": {
+            "en": "Left in the container (ml)",
+            "fr": "Reste dans le récipient (ml)",
+            "de": "Rest im Behälter (ml)",
+            "es": "Resto en el recipiente (ml)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "ReefBeat: device lost or back",
+        "fr": "ReefBeat : appareil perdu ou revenu",
+        "de": "ReefBeat: Gerät verloren oder zurück",
+        "es": "ReefBeat: equipo perdido o de vuelta"
+      },
+      "description": {
+        "en": "A device stops answering on the network (after 90 seconds at least), or answers again.",
+        "fr": "Un appareil ne répond plus sur le réseau (après 90 secondes au moins), ou répond à nouveau.",
+        "de": "Ein Gerät antwortet nicht mehr im Netzwerk (nach mindestens 90 Sekunden) oder antwortet wieder.",
+        "es": "Un equipo deja de responder en la red (tras 90 segundos al menos), o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any ReefBeat device.",
+            "fr": "Laissez vide pour tout appareil ReefBeat.",
+            "de": "Leer lassen für jedes ReefBeat-Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo ReefBeat."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdu",
+                "de": "Verloren",
+                "es": "Perdido"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Revenu",
+                "de": "Zurück",
+                "es": "De vuelta"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "manual_dose",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "ReefDose: manual dose",
+        "fr": "ReefDose : dose manuelle",
+        "de": "ReefDose: manuelle Dosis",
+        "es": "ReefDose: dosis manual"
+      },
+      "description": {
+        "en": "Doses a volume now on one head, on top of the program.",
+        "fr": "Dose un volume tout de suite sur une tête, en plus du programme.",
+        "de": "Dosiert sofort eine Menge mit einem Kopf, zusätzlich zum Programm.",
+        "es": "Dosifica ahora un volumen en un cabezal, además del programa."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Doser",
+            "fr": "Pompe doseuse",
+            "de": "Dosierpumpe",
+            "es": "Dosificadora"
+          }
+        },
+        {
+          "key": "head",
+          "type": "select",
+          "required": true,
+          "default": "1",
+          "label": {
+            "en": "Head",
+            "fr": "Tête",
+            "de": "Kopf",
+            "es": "Cabezal"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "Head 1",
+                "fr": "Tête 1",
+                "de": "Kopf 1",
+                "es": "Cabezal 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Head 2",
+                "fr": "Tête 2",
+                "de": "Kopf 2",
+                "es": "Cabezal 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Head 3",
+                "fr": "Tête 3",
+                "de": "Kopf 3",
+                "es": "Cabezal 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Head 4",
+                "fr": "Tête 4",
+                "de": "Kopf 4",
+                "es": "Cabezal 4"
+              }
+            }
+          ]
+        },
+        {
+          "key": "volume",
+          "type": "number",
+          "required": true,
+          "default": 5,
+          "min": 0.1,
+          "max": 500,
+          "label": {
+            "en": "Volume (ml)",
+            "fr": "Volume (ml)",
+            "de": "Menge (ml)",
+            "es": "Volumen (ml)"
+          },
+          "description": {
+            "en": "0.1 to 500 ml.",
+            "fr": "0,1 à 500 ml.",
+            "de": "0,1 bis 500 ml.",
+            "es": "De 0,1 a 500 ml."
+          }
+        }
+      ]
+    },
+    {
+      "key": "mat_advance",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "ReefMat: advance the fleece",
+        "fr": "ReefMat : avancer le rouleau",
+        "de": "ReefMat: Vlies vorschieben",
+        "es": "ReefMat: avanzar el rollo"
+      },
+      "description": {
+        "en": "Advances the fleece once, as the button of the ReefMat does.",
+        "fr": "Avance le rouleau une fois, comme le bouton du ReefMat.",
+        "de": "Schiebt das Vlies einmal vor, wie die Taste des ReefMat.",
+        "es": "Avanza el rollo una vez, como el botón del ReefMat."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "ReefMat",
+            "fr": "ReefMat",
+            "de": "ReefMat",
+            "es": "ReefMat"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ato_resume",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "ReefATO+: restart after an empty reservoir",
+        "fr": "ReefATO+ : relancer après un réservoir vide",
+        "de": "ReefATO+: nach leerem Behälter neu starten",
+        "es": "ReefATO+: reanudar tras un depósito vacío"
+      },
+      "description": {
+        "en": "Once the reservoir is refilled, the ReefATO+ fills again.",
+        "fr": "Une fois le réservoir rempli, le ReefATO+ refait l’appoint.",
+        "de": "Sobald der Behälter aufgefüllt ist, füllt der ReefATO+ wieder nach.",
+        "es": "Una vez rellenado el depósito, el ReefATO+ vuelve a reponer."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "ReefATO+",
+            "fr": "ReefATO+",
+            "de": "ReefATO+",
+            "es": "ReefATO+"
+          }
+        }
+      ]
+    },
+    {
+      "key": "led_resume_program",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "ReefLED: back to its program",
+        "fr": "ReefLED : revenir à son programme",
+        "de": "ReefLED: zurück zum Programm",
+        "es": "ReefLED: volver a su programa"
+      },
+      "description": {
+        "en": "Ends a manual setting or a timer: the lamp follows its program again.",
+        "fr": "Met fin à un réglage manuel ou une minuterie : la rampe suit à nouveau son programme.",
+        "de": "Beendet eine manuelle Einstellung oder einen Timer: die Lampe folgt wieder ihrem Programm.",
+        "es": "Termina un ajuste manual o un temporizador: la pantalla vuelve a seguir su programa."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "ReefLED",
+            "fr": "ReefLED",
+            "de": "ReefLED",
+            "es": "ReefLED"
+          }
+        }
+      ]
+    }
+  ]
+}
